@@ -7,6 +7,21 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const version = fs.readFileSync(path.join(root, "VERSION"), "utf8").trim();
+const packageManifest = JSON.parse(
+  fs.readFileSync(path.join(root, "package.json"), "utf8"),
+);
+const packageLock = JSON.parse(
+  fs.readFileSync(path.join(root, "package-lock.json"), "utf8"),
+);
+const croissant = JSON.parse(
+  fs.readFileSync(path.join(root, "metadata/croissant.json"), "utf8"),
+);
+const zenodo = JSON.parse(
+  fs.readFileSync(path.join(root, ".zenodo.json"), "utf8"),
+);
+const citationRaw = fs.readFileSync(path.join(root, "CITATION.cff"), "utf8");
+const readmeRaw = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const schema = JSON.parse(
   fs.readFileSync(path.join(root, "schema/egxo-egocentric-episode.schema.json"), "utf8"),
 );
@@ -43,6 +58,49 @@ const jsonlLines = fs
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
+
+assert.equal(packageManifest.version, version, "package.json and VERSION must match.");
+assert.equal(packageLock.version, version, "package-lock.json and VERSION must match.");
+assert.equal(
+  packageLock.packages[""].version,
+  version,
+  "The package-lock root package version must match VERSION.",
+);
+assert.equal(croissant.version, version, "Croissant and package versions must match.");
+assert(
+  croissant.distribution.every((file) =>
+    file.contentUrl.includes(`/v${version}/`),
+  ),
+  "Every Croissant distribution must use the immutable current release tag.",
+);
+assert(
+  croissant.citeAs.includes(`version ${version}`),
+  "The Croissant citation must identify the current package version.",
+);
+assert.equal(
+  zenodo.related_identifiers.some(
+    (identifier) =>
+      identifier.identifier ===
+      "https://github.com/egxodata/egxo-egocentric-data-specification",
+  ),
+  true,
+  "Zenodo metadata must reference the organization-owned repository.",
+);
+assert.equal(
+  citationRaw.includes(`version: ${version}`),
+  true,
+  "CITATION.cff must identify the current package version.",
+);
+const citationDoi = citationRaw.match(/^doi: "([^"]+)"$/m)?.[1];
+assert(citationDoi, "CITATION.cff must contain the version DOI.");
+assert(
+  croissant.citeAs.includes(citationDoi),
+  "Croissant and CFF citation metadata must use the same version DOI.",
+);
+assert(
+  readmeRaw.includes(`https://doi.org/${citationDoi}`),
+  "README citation guidance must link the version DOI.",
+);
 
 assert.equal(validate(example), true, ajv.errorsText(validate.errors, { separator: "\n" }));
 assert.equal(jsonlLines.length, 1, "The public example JSONL must contain exactly one record.");
@@ -138,5 +196,5 @@ assert.equal(rldsExample.step_schema.omitted_optional_fields.action, "absent_no_
 assert.equal(Object.hasOwn(rldsExample.step_schema, "action"), false);
 
 console.log(
-  "Validated schema, synthetic JSON, JSONL mirror, clocks, episode bounds, QA, rights, real RGB-only evidence, and truthful LeRobot/RLDS mappings.",
+  "Validated release metadata, schema, synthetic JSON, JSONL mirror, clocks, episode bounds, QA, rights, real RGB-only evidence, and truthful LeRobot/RLDS mappings.",
 );

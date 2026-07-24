@@ -1,6 +1,6 @@
 {
   "title": "EGXO Egocentric Data Specification and Metadata Schema",
-  "description": "A versioned, machine-readable specification for egocentric robotics data, including episode semantics, RGB and IMU synchronization, annotations, quality gates, rights, provenance, and release lineage. This archive contains documentation, one synthetic schema-complete example, and a measured companion metadata record for one real RGB-only public preview. It contains no captured participant media and is not an off-the-shelf training dataset.",
+  "description": "A versioned, machine-readable specification for egocentric robotics data, including episode semantics, RGB and IMU synchronization, annotations, quality gates, rights, provenance, release lineage, and observation-only LeRobot v3 and RLDS mappings. This archive contains documentation, one synthetic schema-complete example, and a measured companion metadata record for one real RGB-only public preview. It contains no captured participant media and is not an off-the-shelf training dataset.",
   "upload_type": "dataset",
   "creators": [
     {
@@ -16,7 +16,9 @@
     "physical AI",
     "RGB IMU synchronization",
     "dataset metadata",
-    "dataset provenance"
+    "dataset provenance",
+    "LeRobot",
+    "RLDS"
   ],
   "related_identifiers": [
     {
@@ -25,7 +27,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/karlpresly/egxo-egocentric-data-specification",
+      "identifier": "https://github.com/egxodata/egxo-egocentric-data-specification",
       "relation": "isSupplementTo",
       "scheme": "url"
     }

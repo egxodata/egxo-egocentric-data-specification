@@ -4,6 +4,18 @@ All notable changes to the EGXO Egocentric Data Specification are recorded here.
 
 The project follows [Semantic Versioning](https://semver.org/).
 
+## 1.1.1 - 2026-07-24
+
+Archive metadata correction.
+
+### Fixed
+
+- Croissant package version, citation text, publication date, and immutable
+  distribution URLs now identify release `v1.1.1`
+- Zenodo deposition metadata now references the `egxodata` GitHub organization
+  after the repository transfer
+- `CITATION.cff` and the README now include the version DOI and all-versions DOI
+
 ## 1.1.0 - 2026-07-24
 
 Interoperability release.

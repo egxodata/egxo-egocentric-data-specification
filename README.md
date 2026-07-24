@@ -19,7 +19,7 @@ configs:
 
 # EGXO Egocentric Data Specification and Metadata Schema
 
-Version 1.1.0 is a machine-readable starting point for specifying egocentric robotics data before collection, annotation, or delivery begins.
+Version 1.1.1 is a machine-readable starting point for specifying egocentric robotics data before collection, annotation, or delivery begins.
 
 The package turns a model-facing requirement into explicit fields for episodes, RGB and IMU streams, synchronization, annotations, quality gates, rights, provenance, and release lineage. It is designed for robotics teams, ML engineers, data operations, and procurement teams that need a shared data contract.
 
@@ -120,7 +120,12 @@ building native LeRobot v3 shards or a serialized TFDS/RLDS dataset.
 
 ## Citation
 
-Use the repository citation control or copy the metadata in [`CITATION.cff`](CITATION.cff). A DOI will be added to the citation file and canonical guide after the first Zenodo archive is published.
+Use the repository citation control, copy the metadata in
+[`CITATION.cff`](CITATION.cff), or cite the immutable Zenodo record:
+[10.5281/zenodo.21536165](https://doi.org/10.5281/zenodo.21536165).
+The all-versions DOI
+[10.5281/zenodo.21536112](https://doi.org/10.5281/zenodo.21536112)
+always resolves to the latest archived release.
 
 ## Contributing
 
