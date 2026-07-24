@@ -1,0 +1,93 @@
+{
+  "crosswalk_version": "1.0.0",
+  "source": {
+    "name": "EGXO Egocentric Data Specification",
+    "schema_version": "1.0.0"
+  },
+  "target": {
+    "name": "LeRobotDataset",
+    "version": "3.0",
+    "documentation": "https://huggingface.co/docs/lerobot/main/lerobot-dataset-v3"
+  },
+  "scope": "Conversion planning for egocentric observation episodes. This is not a pre-sharded LeRobot dataset.",
+  "field_mappings": [
+    {
+      "source": "episode.episode_id",
+      "target": "meta/episodes episode identity sidecar",
+      "transform": "preserve_string",
+      "required": true
+    },
+    {
+      "source": "task.instruction",
+      "target": "meta/tasks.jsonl.task",
+      "transform": "deduplicate_and_assign_integer_task_index",
+      "required": true
+    },
+    {
+      "source": "streams.rgb[].file.path",
+      "target": "videos/<camera_key>/chunk-*/file-*.mp4",
+      "transform": "decode_or_reencode_to_target_video_shards",
+      "required": true
+    },
+    {
+      "source": "streams.rgb[].nominal_fps",
+      "target": "meta/info.json.fps",
+      "transform": "use_only_after_timestamp_validation",
+      "required": true
+    },
+    {
+      "source": "streams.rgb[].timestamp_file",
+      "target": "data/chunk-*/file-*.parquet.timestamp",
+      "transform": "map_authoritative_frame_timestamps_to_seconds",
+      "required": true
+    },
+    {
+      "source": "streams.imu[]",
+      "target": "custom observation.imu.* Parquet features",
+      "transform": "resample_or_window_under_documented_policy",
+      "required": false
+    },
+    {
+      "source": "annotations.segments[]",
+      "target": "custom temporal annotation features or episode sidecar",
+      "transform": "convert_nanoseconds_to_seconds_and_preserve_label_version",
+      "required": false
+    },
+    {
+      "source": "quality",
+      "target": "EGXO sidecar metadata",
+      "transform": "preserve_without_forcing_into_core_LeRobot_fields",
+      "required": true
+    },
+    {
+      "source": "rights",
+      "target": "EGXO sidecar metadata and dataset card",
+      "transform": "preserve_permission_boundaries",
+      "required": true
+    },
+    {
+      "source": "provenance",
+      "target": "EGXO sidecar metadata and release lineage",
+      "transform": "preserve_ordered_transformations",
+      "required": true
+    }
+  ],
+  "non_mappings": [
+    {
+      "target": "action",
+      "reason": "Human egocentric observation data does not contain robot-native actions unless a project supplies a documented retargeting or action-label source."
+    },
+    {
+      "target": "observation.state",
+      "reason": "Do not synthesize robot joint or end-effector state from RGB or IMU."
+    }
+  ],
+  "publication_gate": [
+    "Run an end-to-end LeRobot loader test against generated Parquet, video shards, and metadata.",
+    "Call finalize() before pushing a LeRobotDataset v3 build.",
+    "Pin the LeRobot code version used for conversion.",
+    "Keep EGXO rights, QA, and provenance sidecars with every release.",
+    "Describe an observation-only release as pretraining or representation data, not action-ready policy data."
+  ]
+}
+

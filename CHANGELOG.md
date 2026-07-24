@@ -4,6 +4,24 @@ All notable changes to the EGXO Egocentric Data Specification are recorded here.
 
 The project follows [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 - 2026-07-24
+
+Interoperability release.
+
+### Added
+
+- Machine-readable EGXO-to-LeRobot v3 crosswalk
+- Machine-readable EGXO-to-RLDS crosswalk
+- Executable generator for LeRobot conversion-manifest and observational RLDS examples
+- Explicit non-mappings for robot actions, state, rewards, and discount values
+- Interoperability documentation and target-loader acceptance gates
+
+### Scope
+
+The generated examples describe honest observation-only mappings. They are not
+native LeRobot shards or a serialized TFDS build, and they do not fabricate
+robot-native control signals from human video.
+
 ## 1.0.3 - 2026-07-23
 
 Real public-preview evidence release.
