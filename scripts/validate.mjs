@@ -16,6 +16,24 @@ const example = JSON.parse(
 const companionPath = path.join(root, "examples/real-public-preview-companion.json");
 const companionRaw = fs.readFileSync(companionPath, "utf8");
 const companion = JSON.parse(companionRaw);
+const lerobotCrosswalk = JSON.parse(
+  fs.readFileSync(path.join(root, "interop/lerobot-v3-crosswalk.json"), "utf8"),
+);
+const rldsCrosswalk = JSON.parse(
+  fs.readFileSync(path.join(root, "interop/rlds-crosswalk.json"), "utf8"),
+);
+const lerobotExample = JSON.parse(
+  fs.readFileSync(
+    path.join(root, "examples/interop/lerobot-v3-conversion-manifest.json"),
+    "utf8",
+  ),
+);
+const rldsExample = JSON.parse(
+  fs.readFileSync(
+    path.join(root, "examples/interop/rlds-observational-episode.json"),
+    "utf8",
+  ),
+);
 const jsonlLines = fs
   .readFileSync(path.join(root, "data/example-episode.jsonl"), "utf8")
   .trim()
@@ -95,6 +113,30 @@ assert.equal(
   "The rights-limited real companion must not masquerade as a schema-complete episode.",
 );
 
+assert.equal(lerobotCrosswalk.target.version, "3.0");
+assert(
+  lerobotCrosswalk.non_mappings.some((mapping) => mapping.target === "action"),
+  "The LeRobot crosswalk must disclose the missing robot action source.",
+);
+assert.equal(lerobotExample.artifact_type, "conversion_manifest");
+assert.equal(lerobotExample.dataset.observation_only, true);
+assert.equal(lerobotExample.action_feature, null);
+assert.equal(lerobotExample.source_episode_id, example.episode.episode_id);
+assert.equal(lerobotExample.video_features.length, example.streams.rgb.length);
+assert.equal(lerobotExample.sensor_features.length, example.streams.imu.length);
+
+assert.equal(rldsCrosswalk.target.name, "RLDS");
+assert(
+  rldsCrosswalk.omitted_optional_fields.some((mapping) => mapping.target === "action"),
+  "The RLDS crosswalk must disclose the missing robot action source.",
+);
+assert.equal(rldsExample.artifact_type, "observational_episode_blueprint");
+assert.equal(rldsExample.episode_metadata.episode_id, example.episode.episode_id);
+assert.equal(rldsExample.step_schema.mandatory.is_first, "boolean");
+assert.equal(rldsExample.step_schema.mandatory.is_last, "boolean");
+assert.equal(rldsExample.step_schema.omitted_optional_fields.action, "absent_no_robot_action_source");
+assert.equal(Object.hasOwn(rldsExample.step_schema, "action"), false);
+
 console.log(
-  "Validated schema, synthetic JSON, JSONL mirror, clocks, episode bounds, QA, rights, and the real RGB-only public-preview companion.",
+  "Validated schema, synthetic JSON, JSONL mirror, clocks, episode bounds, QA, rights, real RGB-only evidence, and truthful LeRobot/RLDS mappings.",
 );

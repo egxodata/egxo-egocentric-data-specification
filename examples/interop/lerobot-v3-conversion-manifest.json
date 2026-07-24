@@ -1,0 +1,204 @@
+{
+  "format": "LeRobotDataset",
+  "format_version": "3.0",
+  "artifact_type": "conversion_manifest",
+  "source_schema_version": "1.0.0",
+  "source_episode_id": "synthetic-dish-cleaning-001",
+  "dataset": {
+    "repo_id": "egxodata/replace-with-versioned-dataset",
+    "fps": 30,
+    "task": "Clean the marked dish with the sponge, rinse it, and place it on the drying rack.",
+    "episode_length_frames": 360,
+    "observation_only": true
+  },
+  "video_features": [
+    {
+      "key": "observation.images.rgb_head_01",
+      "source_path": "media/synthetic-example.mp4",
+      "timestamp_source": "timestamps/rgb-head-01.parquet",
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "codec": "h264"
+    }
+  ],
+  "sensor_features": [
+    {
+      "key": "observation.imu.imu_head_01",
+      "source_path": "sensors/synthetic-imu.parquet",
+      "timestamp_field": "timestamp_ns",
+      "sample_rate_hz": 200,
+      "fields": [
+        "accel_x",
+        "accel_y",
+        "accel_z",
+        "gyro_x",
+        "gyro_y",
+        "gyro_z"
+      ],
+      "alignment_policy": "linear",
+      "maximum_alignment_error_ms": 3.5
+    }
+  ],
+  "action_feature": null,
+  "action_status": "absent_no_robot_action_source",
+  "sidecars": {
+    "annotations": {
+      "specification_version": "1.0.0",
+      "ontology_version": "synthetic-kitchen-actions-1",
+      "segments": [
+        {
+          "segment_id": "segment-001",
+          "label": "grasp sponge",
+          "start_ns": 900000000,
+          "end_ns": 1800000000,
+          "confidence": 0.98,
+          "review_status": "accepted"
+        },
+        {
+          "segment_id": "segment-002",
+          "label": "scrub dish surface",
+          "start_ns": 1900000000,
+          "end_ns": 6100000000,
+          "confidence": 0.96,
+          "review_status": "accepted"
+        },
+        {
+          "segment_id": "segment-003",
+          "label": "rinse dish",
+          "start_ns": 6300000000,
+          "end_ns": 8900000000,
+          "confidence": 0.97,
+          "review_status": "accepted"
+        },
+        {
+          "segment_id": "segment-004",
+          "label": "place dish on rack",
+          "start_ns": 9200000000,
+          "end_ns": 11700000000,
+          "confidence": 0.99,
+          "review_status": "accepted"
+        }
+      ],
+      "hand_object_events_path": "annotations/hand-object-events.jsonl",
+      "pose_path": null,
+      "language_path": "annotations/language.jsonl"
+    },
+    "quality": {
+      "automated_checks": [
+        {
+          "check_id": "decode-rgb",
+          "category": "media",
+          "result": "pass",
+          "measured_value": 360,
+          "threshold": 360,
+          "policy_version": "1.0.0",
+          "notes": "All expected frames decoded."
+        },
+        {
+          "check_id": "rgb-imu-alignment",
+          "category": "synchronization",
+          "result": "pass",
+          "measured_value": 3.5,
+          "threshold": 5,
+          "policy_version": "1.0.0",
+          "notes": "Maximum residual alignment error in milliseconds."
+        },
+        {
+          "check_id": "critical-action-visibility",
+          "category": "visibility",
+          "result": "pass",
+          "measured_value": 0.96,
+          "threshold": 0.9,
+          "policy_version": "1.0.0",
+          "notes": "Synthetic example value, not a measured EGXO production claim."
+        },
+        {
+          "check_id": "privacy-review",
+          "category": "privacy",
+          "result": "not_applicable",
+          "measured_value": null,
+          "threshold": null,
+          "policy_version": "1.0.0",
+          "notes": "The example is synthetic and contains no participant media."
+        },
+        {
+          "check_id": "buyer-loader-smoke",
+          "category": "ingest",
+          "result": "pass",
+          "measured_value": true,
+          "threshold": true,
+          "policy_version": "1.0.0",
+          "notes": "Illustrative pass state for the synthetic record."
+        }
+      ],
+      "manual_review": {
+        "reviewer_id": "synthetic-reviewer",
+        "reviewed_at": "2026-07-23T05:55:00Z",
+        "result": "pass"
+      },
+      "critical_action_visibility_rate": 0.96,
+      "acceptance_status": "accepted",
+      "rejection_reasons": []
+    },
+    "rights": {
+      "rights_record_id": "synthetic-rights-record-001",
+      "consent_or_legal_basis": "Not applicable: no real person or captured environment is represented.",
+      "media_license": "No media is included in this specification repository.",
+      "metadata_license": "CC-BY-4.0",
+      "model_training_permission": "not_applicable",
+      "commercial_use_permission": "not_applicable",
+      "redistribution_permission": "permitted",
+      "derived_model_permission": "not_applicable",
+      "retention_policy_id": "synthetic-example-no-personal-data",
+      "privacy_review_status": "not_applicable",
+      "redactions_applied": [],
+      "restrictions": [
+        "Do not treat synthetic paths, hashes, measurements, or QA values as evidence about a real EGXO dataset.",
+        "The repository license does not grant rights to separate media or client datasets."
+      ],
+      "release_eligibility": "eligible"
+    },
+    "provenance": {
+      "source_session_id": "synthetic-session-001",
+      "collection_protocol_version": "1.0.0",
+      "annotation_specification_version": "1.0.0",
+      "qa_policy_version": "1.0.0",
+      "transformations": [
+        {
+          "sequence": 1,
+          "name": "Generate synthetic demonstration record",
+          "tool": "manual-example-authoring",
+          "tool_version": "1.0.0",
+          "parameters": {
+            "contains_real_media": false,
+            "contains_personal_data": false
+          },
+          "performed_at": "2026-07-23T05:45:00Z"
+        },
+        {
+          "sequence": 2,
+          "name": "Validate against schema",
+          "tool": "ajv",
+          "tool_version": "8.17.1",
+          "parameters": {
+            "all_errors": true,
+            "strict": true
+          },
+          "performed_at": "2026-07-23T06:00:00Z"
+        }
+      ],
+      "record_created_at": "2026-07-23T05:45:00Z",
+      "record_updated_at": "2026-07-23T06:00:00Z",
+      "lineage_record_path": "examples/example-episode.json"
+    }
+  },
+  "publication_gate": [
+    "Build native Parquet and sharded MP4 files.",
+    "Write meta/info.json, meta/tasks.jsonl, meta/episodes, and stats.",
+    "Load with a pinned LeRobot v3 library.",
+    "Call finalize() before push_to_hub()."
+  ]
+}

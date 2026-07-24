@@ -19,7 +19,7 @@ configs:
 
 # EGXO Egocentric Data Specification and Metadata Schema
 
-Version 1.0.3 is a machine-readable starting point for specifying egocentric robotics data before collection, annotation, or delivery begins.
+Version 1.1.0 is a machine-readable starting point for specifying egocentric robotics data before collection, annotation, or delivery begins.
 
 The package turns a model-facing requirement into explicit fields for episodes, RGB and IMU streams, synchronization, annotations, quality gates, rights, provenance, and release lineage. It is designed for robotics teams, ML engineers, data operations, and procurement teams that need a shared data contract.
 
@@ -39,6 +39,10 @@ Commercial context: [Egocentric Data for Robotics and Physical AI](https://egxod
 - [`docs/qa-checklist.md`](docs/qa-checklist.md): automated, human-review, rights, and ingest acceptance gates
 - [`docs/rights-and-provenance.md`](docs/rights-and-provenance.md): permission boundaries and release lineage
 - [`metadata/croissant.json`](metadata/croissant.json): MLCommons Croissant metadata for dataset discovery
+- [`interop/lerobot-v3-crosswalk.json`](interop/lerobot-v3-crosswalk.json): field-level LeRobotDataset v3 mapping and publication gates
+- [`interop/rlds-crosswalk.json`](interop/rlds-crosswalk.json): field-level observational RLDS mapping and omitted action semantics
+- [`scripts/export-interop.mjs`](scripts/export-interop.mjs): executable generator for the interoperability examples
+- [`docs/lerobot-rlds-interoperability.md`](docs/lerobot-rlds-interoperability.md): implementation boundaries and acceptance tests
 - [`CITATION.cff`](CITATION.cff): citation metadata
 - [`CHANGELOG.md`](CHANGELOG.md): versioned release notes
 
@@ -60,7 +64,9 @@ npm ci
 npm run validate
 ```
 
-The validator checks the synthetic example against the JSON Schema, confirms the JSONL mirror matches it, and verifies the schema version carried by each record.
+The validator regenerates the LeRobot and RLDS examples, checks the synthetic
+example against the JSON Schema, confirms the JSONL mirror matches it, and
+verifies the schema version carried by each record.
 
 ## Core record structure
 
@@ -101,6 +107,16 @@ Every dataset release should store the exact `schema_version`, collection protoc
 Start with the [canonical buyer guide](https://egxodata.com/resources/egocentric-dataset-specification-template), copy the schema into the proposed delivery package, and resolve each optional field against the target model and loader. A pilot should validate the hardest tasks, synchronization risk, privacy conditions, annotation choices, and end-to-end ingest before scale.
 
 For a custom collection or data-pilot discussion, use the [EGXO project brief](https://egxodata.com/contact?source=public-specification).
+
+## LeRobot and RLDS interoperability
+
+Run `npm run export:interop` to generate truthful observation-only conversion
+examples from the synthetic episode. The output preserves RGB, optional IMU,
+task, episode, annotation, QA, rights, and provenance semantics while leaving
+robot actions, rewards, and state absent when no source exists.
+
+Read the [interoperability guide](docs/lerobot-rlds-interoperability.md) before
+building native LeRobot v3 shards or a serialized TFDS/RLDS dataset.
 
 ## Citation
 

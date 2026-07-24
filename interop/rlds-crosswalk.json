@@ -1,0 +1,87 @@
+{
+  "crosswalk_version": "1.0.0",
+  "source": {
+    "name": "EGXO Egocentric Data Specification",
+    "schema_version": "1.0.0"
+  },
+  "target": {
+    "name": "RLDS",
+    "repository": "https://github.com/google-research/rlds",
+    "repository_status": "archived_read_only_since_2025-11-29"
+  },
+  "scope": "Conversion planning for observational human-demonstration episodes. This is not a serialized TFDS build.",
+  "episode_mappings": [
+    {
+      "source": "episode.episode_id",
+      "target": "episode_id",
+      "transform": "preserve_string",
+      "required": true
+    },
+    {
+      "source": "task.environment",
+      "target": "environment_config",
+      "transform": "preserve_minimized_environment_fields",
+      "required": false
+    },
+    {
+      "source": "quality.acceptance_status",
+      "target": "invalid",
+      "transform": "accepted_to_false_other_states_to_true_pending_policy",
+      "required": true
+    },
+    {
+      "source": "capture.contributor_id",
+      "target": "agent_id",
+      "transform": "optional_pseudonymous_mapping_only_when_permitted",
+      "required": false
+    }
+  ],
+  "step_mappings": [
+    {
+      "source": "streams.rgb[] plus authoritative timestamps",
+      "target": "observation.image and observation.timestamp_ns",
+      "transform": "sample_frames_on_the_declared_step_timeline",
+      "required": true
+    },
+    {
+      "source": "streams.imu[]",
+      "target": "observation.imu",
+      "transform": "align_to_step_timeline_under_synchronization_policy",
+      "required": false
+    },
+    {
+      "source": "episode first and last sampled steps",
+      "target": "is_first and is_last",
+      "transform": "set_exactly_one_first_and_one_last_step",
+      "required": true
+    },
+    {
+      "source": "episode.outcome plus terminal policy",
+      "target": "is_terminal",
+      "transform": "derive_only_under_project_defined_semantics",
+      "required": false
+    }
+  ],
+  "omitted_optional_fields": [
+    {
+      "target": "action",
+      "reason": "No robot action is present in a human observation-only episode."
+    },
+    {
+      "target": "reward",
+      "reason": "No reward function is defined by the source record."
+    },
+    {
+      "target": "discount",
+      "reason": "No return or discount semantics are defined by the source record."
+    }
+  ],
+  "publication_gate": [
+    "All steps in one dataset must use the same field structure.",
+    "Validate exactly one is_first and one is_last step per episode.",
+    "Do not set is_terminal from outcome text without a documented terminal-state policy.",
+    "Keep rights, QA, and provenance in episode metadata or a release sidecar.",
+    "Call the output observational RLDS data unless a real action mapping exists."
+  ]
+}
+

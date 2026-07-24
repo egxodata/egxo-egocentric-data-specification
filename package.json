@@ -1,11 +1,12 @@
 {
   "name": "egxo-egocentric-data-specification",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Validation tooling for the EGXO Egocentric Data Specification and Metadata Schema.",
   "scripts": {
-    "validate": "node scripts/validate.mjs"
+    "export:interop": "node scripts/export-interop.mjs",
+    "validate": "node scripts/export-interop.mjs && node scripts/validate.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
