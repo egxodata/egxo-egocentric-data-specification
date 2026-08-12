@@ -27,6 +27,8 @@ Canonical guide: [Egocentric Dataset Specification Template](https://egxodata.co
 
 Commercial context: [Egocentric Data for Robotics and Physical AI](https://egxodata.com/egocentric-data)
 
+Custom collection service: [Custom Egocentric Data Collection](https://egxodata.com/custom-egocentric-data-collection)
+
 ## What is included
 
 - [`schema/egxo-egocentric-episode.schema.json`](schema/egxo-egocentric-episode.schema.json): JSON Schema Draft 2020-12 episode contract
@@ -106,7 +108,7 @@ Every dataset release should store the exact `schema_version`, collection protoc
 
 Start with the [canonical buyer guide](https://egxodata.com/resources/egocentric-dataset-specification-template), copy the schema into the proposed delivery package, and resolve each optional field against the target model and loader. A pilot should validate the hardest tasks, synchronization risk, privacy conditions, annotation choices, and end-to-end ingest before scale.
 
-For a custom collection or data-pilot discussion, use the [EGXO project brief](https://egxodata.com/contact?source=public-specification).
+For a custom collection or data-pilot discussion, review the [custom egocentric data collection service](https://egxodata.com/custom-egocentric-data-collection), then use the [EGXO project brief](https://egxodata.com/contact?source=public-specification).
 
 ## LeRobot and RLDS interoperability
 
