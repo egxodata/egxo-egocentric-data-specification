@@ -197,8 +197,8 @@
   },
   "publication_gate": [
     "Build native Parquet and sharded MP4 files.",
-    "Write meta/info.json, meta/tasks.jsonl, meta/episodes, and stats.",
-    "Load with a pinned LeRobot v3 library.",
-    "Call finalize() before push_to_hub()."
+    "Write meta/info.json, meta/tasks.parquet, meta/episodes/ and meta/stats.json.",
+    "Call finalize() before loading.",
+    "Load with a pinned LeRobot v3 library and verify each frame's task against its source instruction before push_to_hub()."
   ]
 }

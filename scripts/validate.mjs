@@ -172,6 +172,23 @@ assert.equal(
 );
 
 assert.equal(lerobotCrosswalk.target.version, "3.0");
+const taskMappings = lerobotCrosswalk.field_mappings.filter(
+  (mapping) => mapping.source === "task.instruction",
+);
+assert.equal(taskMappings.length, 1);
+const [taskMapping] = taskMappings;
+assert.equal(taskMapping.target, "meta/tasks.parquet");
+assert.equal(taskMapping.required, true);
+assert.equal(taskMapping.transform, "deduplicate_and_assign_integer_task_index");
+assert.equal(lerobotExample.dataset.task, example.task.instruction);
+const interopGuide = fs.readFileSync(
+  path.join(root, "docs/lerobot-rlds-interoperability.md"),
+  "utf8",
+);
+for (const text of [interopGuide, lerobotExample.publication_gate.join("\n")]) {
+  assert(text.includes(taskMapping.target), "LeRobot v3 requires the Parquet task table.");
+  assert.doesNotMatch(text, /meta\/tasks\.jsonl/, "Remove the legacy LeRobot task path.");
+}
 assert(
   lerobotCrosswalk.non_mappings.some((mapping) => mapping.target === "action"),
   "The LeRobot crosswalk must disclose the missing robot action source.",

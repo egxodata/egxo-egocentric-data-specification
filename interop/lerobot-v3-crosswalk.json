@@ -19,7 +19,7 @@
     },
     {
       "source": "task.instruction",
-      "target": "meta/tasks.jsonl.task",
+      "target": "meta/tasks.parquet",
       "transform": "deduplicate_and_assign_integer_task_index",
       "required": true
     },
